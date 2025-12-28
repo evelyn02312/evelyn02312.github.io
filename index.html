@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Letterin</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f6f6f6; margin:0; }
+    header { background:white; padding:40px; text-align:center; }
+    section { background:white; margin:20px; padding:20px; border-radius:10px; }
+    h2 { margin-top:0; }
+    .products {
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+      gap:15px;
+    }
+    .product {
+      border:1px solid #ddd;
+      border-radius:8px;
+      padding:10px;
+    }
+    .img {
+      height:150px;
+      background:#ddd;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#666;
+      margin-bottom:10px;
+    }
+    label { display:block; margin-top:10px; }
+    input, textarea {
+      width:100%;
+      padding:8px;
+      margin-top:5px;
+      box-sizing:border-box;
+    }
+    button {
+      width:100%;
+      padding:15px;
+      background:black;
+      color:white;
+      border:none;
+      font-size:16px;
+      cursor:pointer;
+    }
+    .note {
+      color:#666;
+      font-size:14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Letterin</h1>
+  <p>마음을 대신 전하는 디지털 편지지</p>
+  <p>Digital Letter Service · Digitale Briefdienstleistung</p>
+</header>
+
+<form action="https://formspree.io/f/xojqlbql" method="POST">
+  <!-- 🔴 여기 중요: 네 깃허브 주소로 바꾸기 -->
+  <input type="hidden" name="_next" value="https://YOUR_GITHUB_ID.github.io/thanks.html">
+
+  <section>
+    <h2>1. 편지지 선택</h2>
+    <div class="products">
+      <label class="product">
+        <div class="img">Image Coming Soon</div>
+        <input type="radio" name="letter_type" value="Classic Letter" required>
+        Classic Letter (₩5,000)
+      </label>
+
+      <label class="product">
+        <div class="img">Image Coming Soon</div>
+        <input type="radio" name="letter_type" value="Vintage Letter">
+        Vintage Letter (₩7,000)
+      </label>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. 장식 옵션 (선택)</h2>
+    <label><input type="checkbox" name="option_sticker" value="Yes"> 스티커</label>
+    <label><input type="checkbox" name="option_ribbon" value="Yes"> 리본</label>
+    <label><input type="checkbox" name="option_wax" value="Yes"> 왁스씰</label>
+  </section>
+
+  <section>
+    <h2>3. 편지 내용</h2>
+    <textarea name="letter_message" rows="6" required></textarea>
+  </section>
+
+  <section>
+    <h2>4. 배송 정보</h2>
+    <label>보내는 사람 이름
+      <input type="text" name="sender_name" required>
+    </label>
+
+    <label>받는 사람 이름
+      <input type="text" name="receiver_name" required>
+    </label>
+
+    <label>배송 주소
+      <input type="text" name="address" required>
+    </label>
+
+    <label>연락처
+      <input type="text" name="phone" required>
+    </label>
+
+    <label>이메일
+      <input type="email" name="email" required>
+    </label>
+  </section>
+
+  <section>
+    <h2>결제 안내</h2>
+    <p class="note">
+      결제는 <strong>계좌이체</strong>로 진행됩니다.<br>
+      주문 접수 후 계좌 안내 화면이 표시됩니다.
+    </p>
+    <button type="submit">주문 접수하기</button>
+  </section>
+</form>
+
+</body>
+</html>
